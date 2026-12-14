@@ -250,6 +250,15 @@
   .ph-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; flex: 0 0 auto; }
   .ph-dot.amber { background: #f0b400; }
   .ph-dot.red { background: var(--red); }
+  .ph-contact {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    background: #eef5fd;
+    border: 1.5px solid #b9d4f2;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    color: #143554;
+  }
 
   /* ---------- Plan card ---------- */
   .plan-card {
@@ -312,6 +321,21 @@
     font-size: 0.98rem;
   }
   .alert-unconscious svg { width: 24px; height: 24px; flex: 0 0 auto; margin-top: 1px; }
+
+  .contact-note {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #eef5fd;
+    border: 1.5px solid #b9d4f2;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.94rem;
+    color: #143554;
+  }
+  .contact-note svg { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; color: var(--blue); }
+  .contact-title { display: block; font-weight: 800; margin-bottom: 2px; }
 
   .plan-steps { padding: 2px 20px 6px; }
 
@@ -839,6 +863,7 @@
           <li><span class="ph-dot amber" aria-hidden="true"></span><span><strong>Beginnende Reaktion:</strong> erste Hilfe, Medikamente laut Notfallplan und genaue Beobachtung.</span></li>
           <li><span class="ph-dot red" aria-hidden="true"></span><span><strong>Schwere Reaktion</strong> (Atemwege, Herz-Kreislauf oder mehrere Organe): sofort Adrenalin, Notruf 112 und richtige Lagerung.</span></li>
         </ul>
+        <p class="ph-contact"><strong>Im Notfall auch die Notfallkontakte verständigen.</strong> Diese befinden sich im Notfallset auf dem Notfallplan.</p>
       </div>
 
       <div class="plan-card" id="planCard" hidden>
@@ -875,7 +900,7 @@
   </div>
 
   <footer class="disclaimer">
-    <p><strong>Wichtig:</strong> Dieser Assistent ersetzt keine ärztliche Beratung, keine Schulung im Umgang mit Notfallmedikamenten und nicht die offizielle Gebrauchsanweisung. Befolgen Sie immer Ihren persönlichen Notfallplan. Bei Verdacht auf eine Anaphylaxie: <strong>sofort 112 rufen</strong>.</p>
+    <p><strong>Wichtig:</strong> Dieser Assistent ersetzt keine ärztliche Beratung, keine Schulung im Umgang mit Notfallmedikamenten und nicht die offizielle Gebrauchsanweisung. Befolgen Sie immer Ihren persönlichen Notfallplan. Bei Verdacht auf eine Anaphylaxie: <strong>sofort 112 rufen</strong> und die <strong>Notfallkontakte</strong> verständigen – sie befinden sich im Notfallset auf dem Notfallplan.</p>
     <p>Grundlage: Notfallplan (Anzeichen beginnender/schwerer Reaktion, Erste-Hilfe-Maßnahmen) und Gebrauchsanweisung EURneffy® 2 mg Nasenspray, Lösung in Einzeldosisbehältnis (ALK-Abelló A/S, Version 1.0 / 01.2025).</p>
   </footer>
 </main>
@@ -1034,6 +1059,14 @@
       '</a>';
   }
 
+  function contactNote() {
+    return '' +
+      '<div class="contact-note">' +
+        '<svg aria-hidden="true"><use href="#icon-phone"/></svg>' +
+        '<div><span class="contact-title">Im Notfall auch die Notfallkontakte verständigen.</span> Diese befinden sich im <strong>Notfallset auf dem Notfallplan</strong>.</div>' +
+      '</div>';
+  }
+
   function sprayStep(letter, title, img, alt, text) {
     return '' +
       '<div class="spray-step">' +
@@ -1075,11 +1108,17 @@
       },
       {
         id: 'm2',
+        title: 'Notfallkontakte verständigen',
+        body:
+          '<p>Verständigen Sie die Notfallkontakte. Die Kontaktdaten befinden sich im <strong>Notfallset auf dem Notfallplan</strong>.</p>'
+      },
+      {
+        id: 'm3',
         title: 'Antihistaminikum und Kortison verabreichen',
         body: medList()
       },
       {
-        id: 'm3',
+        id: 'm4',
         title: 'Adrenalin-Präparat bereit halten und weiter beobachten',
         body:
           '<p><strong>EURneffy 2 mg Nasenspray</strong> griffbereit neben den Patienten legen.</p>' +
@@ -1151,9 +1190,9 @@
       },
       {
         id: 's5',
-        title: 'Notfallkontakt verständigen',
+        title: 'Notfallkontakte verständigen',
         body:
-          '<p>Notfallkontakt verständigen (siehe Eintrag im Notfallplan). Die Person bitten, beim Patienten zu bleiben und den Rettungsdienst einzuweisen.</p>'
+          '<p>Notfallkontakte verständigen – die Kontaktdaten befinden sich im <strong>Notfallset auf dem Notfallplan</strong>. Die Person bitten, beim Patienten zu bleiben und den Rettungsdienst einzuweisen.</p>'
       },
       {
         id: 's6',
@@ -1190,6 +1229,7 @@
             '<div><strong>Person ist bewusstlos:</strong> Sofort 112 rufen und in die <strong>stabile Seitenlage</strong> bringen – Atmung überwachen.</div>' +
           '</div>';
       }
+      html += contactNote();
       if (reason) {
         html += '<p class="plan-reason">Einstufung: ' + esc(reason) + '</p>';
       }
@@ -1200,6 +1240,7 @@
       '<div class="plan-badge">Beginnende Reaktion</div>' +
       '<h2>Jetzt handeln &amp; genau beobachten</h2>' +
       '<p class="plan-lead">Bleiben Sie beim Patienten, setzen Sie den Notruf ab und beobachten Sie die Symptome genau.</p>' +
+      contactNote() +
       '<p class="plan-reason">Keine Warnzeichen einer schweren Reaktion ausgewählt.</p>';
   }
 
