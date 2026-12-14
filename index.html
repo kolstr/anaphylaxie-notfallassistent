@@ -114,6 +114,49 @@
   /* ---------- Layout ---------- */
   .page { max-width: 1180px; margin: 0 auto; padding: 18px 16px 24px; }
 
+  /* ---------- Trigger info ---------- */
+  .trigger-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    background: #f2f7fd;
+    border: 1.5px solid #cfe0f5;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 0 0 18px;
+  }
+  .trigger-info-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0d4f9e;
+  }
+  .trigger-info-title svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  .trigger-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .trigger-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px 5px 8px;
+    border: 1px solid #d7e4f3;
+    border-radius: 999px;
+    background: var(--card);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .trigger-list svg { width: 32px; height: 32px; flex: 0 0 auto; }
+
   .intro { margin: 2px 0 18px; }
   .intro h2 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.2; }
   .intro p { margin: 0; color: var(--muted); max-width: 72ch; }
@@ -777,6 +820,34 @@
 </header>
 
 <main class="page">
+  <aside class="trigger-info" aria-labelledby="triggerInfoTitle">
+    <h2 class="trigger-info-title" id="triggerInfoTitle">
+      <svg aria-hidden="true"><use href="#icon-info"/></svg>
+      Bekannte Anaphylaxie-Auslöser
+    </h2>
+    <ul class="trigger-list">
+      <li>
+        <svg viewBox="0 0 64 64" role="img" aria-label="Haselnuss">
+          <path d="M32 8c10 0 18 9 18 22 0 12-7 21-18 21S14 42 14 30C14 17 22 8 32 8z" fill="#b8824e" stroke="#7d5228" stroke-width="2.5"/>
+          <path d="M24 18c-4 5-6 11-6 18 0 5 1 9 3 12" fill="none" stroke="#dcb98f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <path d="M32 45c-5 0-9-2-11-5 3 1 7 2 11 2s8-1 11-2c-2 3-6 5-11 5z" fill="#e6cfa8" stroke="#7d5228" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 9c1.5 3 2 6 2 9" fill="none" stroke="#7d5228" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Haselnuss</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" role="img" aria-label="Walnuss">
+          <path d="M32 9c9 0 18 8 18 22 0 14-7 22-18 22S14 45 14 31C14 17 23 9 32 9z" fill="#a97643" stroke="#6f4a22" stroke-width="2.5"/>
+          <path d="M32 10v42" stroke="#6f4a22" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 16c-3 5-4 12-2 18 1 5 4 9 8 11" fill="none" stroke="#6f4a22" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 16c3 5 4 12 2 18-1 5-4 9-8 11" fill="none" stroke="#6f4a22" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 30c2-1 4-1 6 0M42 30c-2-1-4-1-6 0" fill="none" stroke="#6f4a22" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Walnuss</span>
+      </li>
+    </ul>
+  </aside>
+
   <section class="intro" aria-labelledby="introTitle">
     <h2 id="introTitle">Was beobachten Sie?</h2>
     <p>Tippen Sie alle zutreffenden Symptome an. Der Assistent stuft die Reaktion automatisch ein und zeigt Ihnen Schritt für Schritt, was jetzt zu tun ist.</p>
